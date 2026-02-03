@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Special Message for Ridene ❤️</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ffe4e1, #ffc0cb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  #start-screen, #love-screen {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #start-screen.active, #love-screen.active {
+    display: flex;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    font-size: 1.5em;
+    border: none;
+    border-radius: 15px;
+    background-color: #ff69b4;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  h1 {
+    font-size: 3em;
+    color: #ff1493;
+    text-shadow: 2px 2px 5px pink;
+  }
+
+  p {
+    font-size: 1.5em;
+    color: #d147a3;
+    max-width: 600px;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 2em;
+    animation: fall 5s linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Start screen -->
+<div id="start-screen" class="active">
+  <h1>I gotta tell u sum...</h1>
+  <button id="open-btn">Open ❤️</button>
+</div>
+
+<!-- Love screen -->
+<div id="love-screen">
+  <h1>I Love You Ridene Nour ❤️❤️</h1>
+  <p>
+    And always will. I tell you every day, but I truly do love you and will forever.  
+    You’re always in my heart, soul, and mind. You’re my love 🥹🫶🏽
+  </p>
+</div>
+
+<script>
+  const startScreen = document.getElementById('start-screen');
+  const loveScreen = document.getElementById('love-screen');
+  const button = document.getElementById('open-btn');
+
+  button.addEventListener('click', () => {
+    startScreen.classList.remove('active');
+    loveScreen.classList.add('active');
+    createHearts(50); // Make hearts rain
+  });
+
+  function createHearts(amount) {
+    for (let i = 0; i < amount; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '💖';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+      document.body.appendChild(heart);
+
+      setInterval(() => {
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+      }, 1000);
+    }
+  }
+
+  // Hearts follow mouse for extra cuteness
+  document.addEventListener('mousemove', function(e) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '💖';
+    heart.style.left = e.pageX + 'px';
+    heart.style.top = e.pageY + 'px';
+    heart.style.fontSize = '25px';
+    heart.style.animationDuration = '4s';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  });
+</script>
+
+</body>
+</html>
